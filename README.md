@@ -1,7 +1,7 @@
 # wirelight-natives
 
 Prebuilt **libcurl for Android**, downloaded on demand by the
-[Wirelight](https://github.com/digitems/wirelight) web developer tools app — the same way a game
+[Wirelight](https://github.com/abongcher/wirelight) web developer tools app — the same way a game
 downloads its resource packs — instead of being bundled in the APK.
 
 | | |
