@@ -14,7 +14,7 @@
 set -euo pipefail
 cd "$(dirname "$0")/.."
 PY_SRC=${PY_SRC:?set PY_SRC to the built CPython source tree}
-BUILD=1
+BUILD=2
 PYVER=$(sed -n 's/^#define PY_VERSION[[:space:]]*"\([^"]*\)".*/\1/p' "$PY_SRC/Include/patchlevel.h")
 XY=$(echo "$PYVER" | cut -d. -f1-2); XYN=${XY/./}
 VERSION="$PYVER-$BUILD"
@@ -51,7 +51,7 @@ for HOST in ${HOSTS:-aarch64-linux-android x86_64-linux-android}; do
 
   # 3. standard library: drop what a phone console can't use, precompile, zip
   ST="$S/lib/stdlib"
-  rm -rf "$ST"/test "$ST"/idlelib "$ST"/tkinter "$ST"/turtledemo "$ST"/turtle.py "$ST"/ensurepip \
+  rm -rf "$ST"/test "$ST"/idlelib "$ST"/tkinter "$ST"/turtledemo "$ST"/turtle.py \
          "$ST"/pydoc_data "$ST"/config-$XY* "$ST"/site-packages "$ST"/__phello__ "$ST"/venv/scripts/nt
   find "$ST" -name __pycache__ -type d -prune -exec rm -rf {} +
   find "$ST" -path "$ST/lib-dynload" -prune -o -type d \( -name tests -o -name test \) -prune -exec rm -rf {} +

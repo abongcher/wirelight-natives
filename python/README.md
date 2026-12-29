@@ -16,7 +16,7 @@ Build (macOS or Linux, Android SDK at `$ANDROID_HOME`):
 3. `PY_SRC=/path/to/Python-<version> python/build_python.sh` repackages each ABI: libpython and the
    libraries it needs (with `lib/preload.txt` giving the load order), `libwlpython.so`
    (`wlpython.c`, Apache-2.0, built against that Python's headers), the standard library as
-   `lib/python3X.zip` (tests, IDLE, tkinter, turtle, ensurepip and pydoc data removed; `.pyc`
+   `lib/python3X.zip` (tests, IDLE, tkinter, turtle and pydoc data removed; ensurepip kept for pip; `.pyc`
    precompiled), `lib-dynload`, licences, and `dist-python/python.json`.
 4. `scripts/sign_manifest.sh dist-python/python.json`.
 
