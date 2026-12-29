@@ -18,8 +18,9 @@ for ABI in $ABIS; do
   B=build/$ABI
   "$CM/cmake" -S . -B "$B" -G Ninja -DCMAKE_MAKE_PROGRAM="$CM/ninja" \
     -DCMAKE_TOOLCHAIN_FILE="$NDK/build/cmake/android.toolchain.cmake" \
-    -DANDROID_ABI="$ABI" -DANDROID_PLATFORM=android-26 -DCMAKE_BUILD_TYPE=Release >/dev/null
-  "$CM/ninja" -C "$B" curl >/dev/null
+    -DANDROID_ABI="$ABI" -DANDROID_PLATFORM=android-26 -DCMAKE_BUILD_TYPE=Release > "$B.configure.log" 2>&1 \
+    || { tail -40 "$B.configure.log"; echo "configure failed for $ABI" >&2; exit 1; }
+  "$CM/ninja" -C "$B" curl > "$B.build.log" 2>&1 || { grep -E "error|FAILED" -A4 "$B.build.log" | head -60; echo "build failed for $ABI" >&2; exit 1; }
   STAGE=$B/stage && rm -rf "$STAGE" && mkdir -p "$STAGE/lib" "$STAGE/include"
   cp "$B/libcurl.so" "$STAGE/lib/" && "$STRIP" --strip-unneeded "$STAGE/lib/libcurl.so"
   cp -R src/curl/include/curl "$STAGE/include/"

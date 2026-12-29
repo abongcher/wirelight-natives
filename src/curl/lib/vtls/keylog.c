@@ -24,7 +24,7 @@
 #include "curl_setup.h"
 #include "vtls/keylog.h"
 
-#if defined(USE_OPENSSL) || defined(USE_GNUTLS) || defined(USE_WOLFSSL) || \
+#if defined(USE_MBEDTLS) || /* WIRELIGHT PATCH */ defined(USE_OPENSSL) || defined(USE_GNUTLS) || defined(USE_WOLFSSL) || \
   defined(USE_RUSTLS)
 
 #include "escape.h"

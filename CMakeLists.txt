@@ -3,7 +3,7 @@
 cmake_minimum_required(VERSION 3.22)
 project(wirelight_natives C)
 
-set(WIRELIGHT_NATIVES_VERSION "8.24.0-1" CACHE STRING "release version (curl version - build number)")
+set(WIRELIGHT_NATIVES_VERSION "8.24.0-2" CACHE STRING "release version (curl version - build number)")
 set(SRC ${CMAKE_CURRENT_SOURCE_DIR}/src)
 set(CMAKE_POSITION_INDEPENDENT_CODE ON)
 add_compile_options(-O2 -fvisibility=hidden -w)

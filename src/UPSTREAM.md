@@ -1,4 +1,4 @@
-# Third-party sources (unmodified upstream releases)
+# Third-party sources (upstream releases, one local patch)
 
 | Library | Version | Source | Licence | SHA-256 of release archive |
 |---|---|---|---|---|
@@ -12,3 +12,13 @@ by each project's own CMake for Android (NDK 28, API 26) by `tools/build_deps.sh
 `curl_config.h` (the `CURL_OS` line is replaced by a per-ABI define), nghttp2 `config.h`
 and `libssh2_config.h`. (curl's built-in manual, `src/tool_hugehelp.c`, ships in the release.) They were identical
 for arm64-v8a and x86_64.
+
+## Local patch
+
+`patches/curl-mbedtls-keylog.diff` (applied to `curl/lib/vtls/mbedtls.c`, marked
+`WIRELIGHT PATCH`): curl's mbedTLS backend does not support `SSLKEYLOGFILE`. The patch
+opens curl's existing key-log writer in the backend's init and registers an
+`mbedtls_ssl_set_export_keys_cb` callback that writes NSS key-log lines
+(`CLIENT_RANDOM` for TLS 1.2; the four TLS 1.3 traffic secrets). It does nothing unless
+`SSLKEYLOGFILE` is set. Wirelight sets it only when the user turns on
+"Record TLS keys" for its own requests.
