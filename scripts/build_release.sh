@@ -30,6 +30,10 @@ for ABI in $ABIS; do
   manifest_entries+=("    \"$ABI\": {\"file\": \"$NAME\", \"size\": $SIZE, \"sha256\": \"$SHA\"}")
   echo "$ABI  $NAME  $SIZE bytes  sha256=$SHA"
 done
-{ echo "{"; echo "  \"version\": \"$VERSION\","; echo "  \"assets\": {"
+MIN_APP=${MIN_APP:-2}
+{ echo "{"; echo "  \"version\": \"$VERSION\","; echo "  \"repo\": \"abongcher/wirelight-natives\","; echo "  \"tag\": \"curl-$VERSION\","
+  echo "  \"minApp\": $MIN_APP,"; echo "  \"assets\": {"
   (IFS=$'\n'; echo "${manifest_entries[*]}" | sed '$!s/$/,/'); echo "  }"; echo "}"; } > dist/manifest.json
 cat dist/manifest.json
+scripts/sbom.sh > dist/sbom.cdx.json
+echo "Next: scripts/sign_manifest.sh (macOS Keychain) before publishing."
