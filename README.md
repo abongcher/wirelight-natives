@@ -81,3 +81,8 @@ zip per ABI plus `compiler.json`, signed like the engine manifest
 (`scripts/sign_manifest.sh dist-compiler/compiler.json`). The app pins each zip's SHA-256
 (`wirelight.tcc.*` in its `gradle.properties`) and downloads it the first time the console's
 C compiler is needed (`pkg install tcc`, or the Download button).
+
+## Python pack (`python-*` releases)
+
+CPython (PSF licence) built with CPython's own Android tooling and repackaged by
+`python/build_python.sh` as a downloadable pack for the console; see `python/README.md`.
