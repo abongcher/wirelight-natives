@@ -60,3 +60,13 @@ This repository must stay **public**: the app downloads release assets without l
 curl (curl licence, MIT-style), Mbed TLS (Apache-2.0), nghttp2 (MIT), libssh2
 (BSD-3-Clause) — full texts in [LICENSES/](LICENSES). Build scripts and `curl_entry.c`:
 Apache-2.0.
+
+## Library packs (`packs-N` releases)
+
+`packs/build_packs.sh` builds optional libraries for programs compiled in Wirelight's C
+console: **SQLite** (public domain) and **Lua** (MIT), as `lib<name>.so` + headers + licence,
+one zip per library and ABI, plus `packs.json` signed with the same key as the engine
+manifest (`scripts/sign_manifest.sh dist-packs/packs.json`). Sources are downloaded from
+sqlite.org and lua.org and must match the SHA-256 pinned in the script. The app pins each
+zip's SHA-256 (`wirelight.packs` in its `gradle.properties`) and installs them with
+`pkg install sqlite` / `pkg install lua`.
