@@ -70,3 +70,14 @@ manifest (`scripts/sign_manifest.sh dist-packs/packs.json`). Sources are downloa
 sqlite.org and lua.org and must match the SHA-256 pinned in the script. The app pins each
 zip's SHA-256 (`wirelight.packs` in its `gradle.properties`) and installs them with
 `pkg install sqlite` / `pkg install lua`.
+
+## C compiler (`tcc-N` releases)
+
+`compiler/build_compiler.sh` packages the C compiler used by Wirelight's console, so it isn't
+inside the APK: `lib/libtcc.so` (TinyCC 0.9.28rc from `src/tinycc`, LGPL-2.1, kept as its own
+replaceable library), TCC's headers and runtime-helper sources, the NDK's Bionic + Linux UAPI
+headers for that ABI only, the example programs (`compiler/examples`) and the licences. One
+zip per ABI plus `compiler.json`, signed like the engine manifest
+(`scripts/sign_manifest.sh dist-compiler/compiler.json`). The app pins each zip's SHA-256
+(`wirelight.tcc.*` in its `gradle.properties`) and downloads it the first time the console's
+C compiler is needed (`pkg install tcc`, or the Download button).

@@ -1,0 +1,5 @@
+# A multi-file project. Press Run on any .c file in this folder and all
+# sources listed here are compiled together.
+sources = main.c lexer.c
+cflags  = -Wall
+libs    = m

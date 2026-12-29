@@ -22,3 +22,10 @@ opens curl's existing key-log writer in the backend's init and registers an
 (`CLIENT_RANDOM` for TLS 1.2; the four TLS 1.3 traffic secrets). It does nothing unless
 `SSLKEYLOGFILE` is set. Wirelight sets it only when the user turns on
 "Record TLS keys" for its own requests.
+
+## TinyCC
+
+`src/tinycc`: tinycc `mob` branch at ec246b34 (0.9.28rc) from https://repo.or.cz/tinycc.git, as
+used by Wirelight's console (moved here from the app). `src/tcc_config/config.h` replaces the
+configure-generated config.h. Licence: LGPL-2.1 (`src/tinycc/COPYING`), shipped as
+`LICENSES/tinycc-LGPL-2.1.txt` in every compiler zip.
