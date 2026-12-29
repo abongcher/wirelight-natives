@@ -1,0 +1,36 @@
+name: Build natives
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+      - name: NDK and CMake
+        run: |
+          yes | "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" --licenses > /dev/null
+          "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" "ndk;28.0.13004108" "cmake;3.22.1"
+          sudo apt-get install -y ninja-build zip > /dev/null
+      - name: Build all ABIs
+        env:
+          NDK: ${{ env.ANDROID_HOME }}/ndk/28.0.13004108
+        run: scripts/build_release.sh
+      - name: Summary
+        run: |
+          echo '```' >> "$GITHUB_STEP_SUMMARY"; cat dist/manifest.json >> "$GITHUB_STEP_SUMMARY"; echo '```' >> "$GITHUB_STEP_SUMMARY"
+      # Reproducibility hint only: release assets are built, signed and published from the
+      # maintainer's machine (the manifest signing key never leaves the macOS Keychain).
+      - uses: actions/upload-artifact@v4
+        with:
+          name: natives-unsigned
+          path: dist/
+          retention-days: 7

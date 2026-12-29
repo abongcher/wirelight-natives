@@ -1,0 +1,41 @@
+name: Upstream versions
+
+# Weekly: compares the bundled curl, Mbed TLS, nghttp2 and libssh2 with their latest
+# releases and opens (or updates) an issue when an update is available.
+on:
+  schedule: [{ cron: "17 6 * * 1" }]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  issues: write
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Compare versions
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          scripts/sbom.sh > sbom.json
+          have() { jq -r --arg n "$1" '.components[] | select(.name==$n) | .version' sbom.json; }
+          latest() { gh api "repos/$1/releases/latest" --jq .tag_name | sed -E "s/^$2//; s/_/./g"; }
+          report=""
+          check() { local cur new; cur=$(have "$1"); new=$(latest "$2" "$3"); echo "$1: bundled $cur, latest $new";
+            if [ "$cur" != "$new" ]; then report+="- **$1**: bundled $cur → latest $new (https://github.com/$2/releases)"$'\n'; fi; }
+          check curl curl/curl "curl-"
+          # Mbed TLS: stay on the 3.6 LTS line (4.x is a new major version with API changes).
+          cur=$(have mbedtls); new=$(gh api "repos/Mbed-TLS/mbedtls/releases?per_page=50" --jq '[.[].tag_name | select(startswith("mbedtls-3.6."))][0]' | sed 's/^mbedtls-//')
+          echo "mbedtls: bundled $cur, latest 3.6.x $new"
+          if [ "$cur" != "$new" ]; then report+="- **mbedtls** (3.6 LTS): bundled $cur → latest $new (https://github.com/Mbed-TLS/mbedtls/releases)"$'\n'; fi
+          check nghttp2 nghttp2/nghttp2 "v"
+          check libssh2 libssh2/libssh2 "libssh2-"
+          if [ -n "$report" ]; then
+            body=$(printf 'Newer upstream releases are available:\n\n%s\nCheck the release notes for security fixes, rebuild with scripts/build_release.sh, sign with scripts/sign_manifest.sh and publish.' "$report")
+            num=$(gh issue list --label upstream --state open --json number --jq '.[0].number' || true)
+            gh label create upstream --color FBCA04 2>/dev/null || true
+            if [ -n "$num" ]; then gh issue edit "$num" --body "$body"; else gh issue create --title "Upstream library updates available" --label upstream --body "$body"; fi
+          fi
