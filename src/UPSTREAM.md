@@ -5,7 +5,7 @@
 | curl / libcurl | 8.24.0 | https://github.com/curl/curl/releases/tag/curl-8_24_0 | curl (MIT-style), `curl/COPYING` | verified against GitHub release digest |
 | Mbed TLS | 3.6.8 (LTS) | https://github.com/Mbed-TLS/mbedtls/releases/tag/mbedtls-3.6.8 | Apache-2.0, `mbedtls/LICENSE` | verified against GitHub release digest |
 | nghttp2 | 1.72.0 | https://github.com/nghttp2/nghttp2/releases/tag/v1.72.0 | MIT, `nghttp2/COPYING` | verified against GitHub release digest |
-| libssh2 | 1.11.1 | https://libssh2.org/download/libssh2-1.11.1.tar.xz | BSD-3-Clause, `libssh2/COPYING` | 9954cb54c4f548198a7cbebad248bdc87dd64bd26185708a294b2b50771e3769 (GitHub and libssh2.org copies match) |
+| libssh2 | 1.11.2_DEV, main at 17e9a36a (2026-12-19) | https://codeload.github.com/libssh2/libssh2/tar.gz/17e9a36a3bdf84eb834139f95539a71083f6b46e | BSD-3-Clause, `libssh2/COPYING` | 5bb462ba4c9bb5b53b2e5aa72846bfc68b4631448f8c3b31f2576ab9bf544d2c. No release since 1.11.1 (Oct 2024); main carries the 2026 memory-safety fixes (OOB reads in key/PEM/known-hosts parsing, packet use-after-free, AES-GCM OOB). `src/`, `include/`, `COPYING` only; `generated/libssh2_config.h` is ours. Built from engine 8.24.0-3 |
 
 Only `.c`/`.h` sources and licences are kept. The `generated/` folders hold files produced
 by each project's own CMake for Android (NDK 28, API 26) by `tools/build_deps.sh`:

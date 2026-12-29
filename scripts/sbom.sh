@@ -17,7 +17,7 @@ cat <<JSON
     $(comp curl "$CURL" "pkg:github/curl/curl@curl-${CURL//./_}" curl),
     $(comp mbedtls "$MBED" "pkg:github/Mbed-TLS/mbedtls@v$MBED" Apache-2.0),
     $(comp nghttp2 "$NGH" "pkg:github/nghttp2/nghttp2@v$NGH" MIT),
-    $(comp libssh2 "$SSH" "pkg:github/libssh2/libssh2@libssh2-$SSH" BSD-3-Clause)
+    $(comp libssh2 "$SSH" "pkg:github/libssh2/libssh2@$( [ -f src/libssh2/COMMIT ] && cat src/libssh2/COMMIT || echo "libssh2-$SSH")" BSD-3-Clause)
   ]
 }
 JSON

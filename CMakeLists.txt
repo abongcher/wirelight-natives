@@ -3,7 +3,7 @@
 cmake_minimum_required(VERSION 3.22)
 project(wirelight_natives C)
 
-set(WIRELIGHT_NATIVES_VERSION "8.24.0-2" CACHE STRING "release version (curl version - build number)")
+set(WIRELIGHT_NATIVES_VERSION "8.24.0-3" CACHE STRING "release version (curl version - build number)")
 set(SRC ${CMAKE_CURRENT_SOURCE_DIR}/src)
 set(CMAKE_POSITION_INDEPENDENT_CODE ON)
 add_compile_options(-O2 -fvisibility=hidden -w)
@@ -22,7 +22,7 @@ target_compile_definitions(wl_nghttp2 PUBLIC NGHTTP2_STATICLIB PRIVATE BUILDING_
 
 # --- libssh2 (BSD-3-Clause), Mbed TLS backend --------------------------------
 file(GLOB SSH2_SRC ${SRC}/libssh2/src/*.c)
-list(FILTER SSH2_SRC EXCLUDE REGEX "/(agent_win|blowfish|libgcrypt|mbedtls|openssl|os400qc3|wincng)\\.c$")
+list(FILTER SSH2_SRC EXCLUDE REGEX "/(agent_win|blowfish|libgcrypt|openssl|os400qc3|wincng)\\.c$")   # mbedtls.c is the backend (compiled directly since libssh2 main dropped crypto.c)
 add_library(wl_ssh2 STATIC ${SSH2_SRC})
 target_include_directories(wl_ssh2 PUBLIC ${SRC}/libssh2/include PRIVATE ${SRC}/libssh2/generated ${SRC}/libssh2/src)
 target_compile_definitions(wl_ssh2 PRIVATE HAVE_CONFIG_H LIBSSH2_HAVE_ZLIB LIBSSH2_MBEDTLS)
