@@ -3,16 +3,28 @@
 cmake_minimum_required(VERSION 3.22)
 project(wirelight_natives C)
 
-set(WIRELIGHT_NATIVES_VERSION "8.24.0-3" CACHE STRING "release version (curl version - build number)")
+set(WIRELIGHT_NATIVES_VERSION "8.24.0-4" CACHE STRING "release version (curl version - build number)")
 set(SRC ${CMAKE_CURRENT_SOURCE_DIR}/src)
 set(CMAKE_POSITION_INDEPENDENT_CODE ON)
+find_package(Threads REQUIRED)
 add_compile_options(-O2 -fvisibility=hidden -w)
 
-# --- Mbed TLS (Apache-2.0) --------------------------------------------------
-file(GLOB MBEDTLS_SRC ${SRC}/mbedtls/library/*.c)
-list(FILTER MBEDTLS_SRC EXCLUDE REGEX "ecp_curves_new\\.c$")   # not built upstream either
+# --- Mbed TLS 4.1 LTS + TF-PSA-Crypto (Apache-2.0) -----------------------------
+set(MBED ${SRC}/mbedtls)
+set(PSA ${MBED}/tf-psa-crypto)
+file(GLOB MBEDTLS_SRC ${MBED}/library/*.c ${PSA}/core/*.c ${PSA}/extras/*.c ${PSA}/platform/*.c
+     ${PSA}/utilities/*.c ${PSA}/drivers/builtin/src/*.c
+     ${PSA}/drivers/everest/library/x25519.c ${PSA}/drivers/everest/library/Hacl_Curve25519_joined.c
+     ${PSA}/drivers/p256-m/*.c ${PSA}/drivers/p256-m/p256-m/*.c)
 add_library(wl_mbedtls STATIC ${MBEDTLS_SRC})
-target_include_directories(wl_mbedtls PUBLIC ${SRC}/mbedtls/include PRIVATE ${SRC}/mbedtls/library)
+target_include_directories(wl_mbedtls
+    PUBLIC ${MBED}/include ${PSA}/include ${PSA}/drivers/builtin/include
+           ${PSA}/drivers/everest/include ${PSA}/drivers/p256-m ${SRC}/mbedtls_config
+    PRIVATE ${MBED}/library ${PSA}/core ${PSA}/dispatch ${PSA}/extras ${PSA}/platform
+            ${PSA}/utilities ${PSA}/drivers/builtin/src ${PSA}/drivers/everest/include/tf-psa-crypto/private/everest
+            ${PSA}/drivers/everest/include/tf-psa-crypto/private/everest/kremlib)
+target_compile_definitions(wl_mbedtls PUBLIC TF_PSA_CRYPTO_USER_CONFIG_FILE="wl_crypto_user_config.h")
+target_link_libraries(wl_mbedtls PUBLIC Threads::Threads)
 
 # --- nghttp2 (MIT) ------------------------------------------------------------
 file(GLOB NGHTTP2_SRC ${SRC}/nghttp2/lib/*.c)

@@ -7,9 +7,9 @@ downloads its resource packs — instead of being bundled in the APK.
 | | |
 |---|---|
 | curl | 8.24.0 — HTTP/1.1, HTTP/2, HTTPS, FTP(S), SFTP, SCP, SMTP(S), IMAP(S), POP3(S), MQTT, WebSockets, TFTP, TELNET, DICT, GOPHER, RTSP, FILE |
-| TLS | Mbed TLS 3.6.8 (LTS); certificates from Android's system store |
+| TLS | Mbed TLS 4.1.2 (LTS, with TF-PSA-Crypto 1.1.2); certificates from Android's system store |
 | HTTP/2 | nghttp2 1.72.0 |
-| SSH | libssh2 1.11.1 (SFTP, SCP) |
+| SSH | libssh2 1.11.2_DEV, main branch (SFTP, SCP) |
 | Compression | zlib (Android system library) |
 | ABIs | arm64-v8a, x86_64 · Android 8.0+ (API 26) · 16 KB page aligned |
 
